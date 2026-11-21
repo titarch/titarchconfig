@@ -234,6 +234,6 @@ hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
 hl.layer_rule({ match = { namespace = "^(dms:).*" }, blur = true })
 hl.layer_rule({ match = { namespace = "^(dms:).*" }, ignore_alpha = 0.3 })
 -- frost dms toplevel windows (settings etc); opacity affects text too, keep high
-hl.window_rule({ match = { class = "^(com.danklinux.dms)$" }, opacity = 0.86 })
+hl.window_rule({ match = { class = "^(dev.duxlabs.shell)$" }, opacity = 0.86 })
 {{- end }}
 hl.window_rule({ match = { class = "^(com\\.moonlight_stream\\.Moonlight)$" }, fullscreen = true })

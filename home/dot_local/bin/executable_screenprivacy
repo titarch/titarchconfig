@@ -11,7 +11,7 @@
 set -u
 STATE="${XDG_RUNTIME_DIR:-/tmp}"
 MARK="$STATE/screenprivacy-active"
-SETTINGS="$HOME/.config/DankMaterialShell/settings.json"
+SETTINGS="$HOME/.config/dms/settings.json"
 # widgets to pull from the bar while sharing (they render sensitive text)
 HIDE_WIDGETS="music focusedWindow"
 

@@ -14,7 +14,7 @@
 {{ end }}
 {{ if dig "features" "headless" false . }}
 # headless server: skip everything graphical, keep the terminal stack
-.config/DankMaterialShell/**
+.config/dms/**
 .config/hypr/**
 .config/kitty/**
 .config/gtk-3.0/**
@@ -36,5 +36,5 @@
 .local/bin/dms-plugins-setup
 .local/bin/dms-start
 .local/share/wallpapers/**
-.local/state/DankMaterialShell/**
+.local/state/dms/**
 {{ end }}

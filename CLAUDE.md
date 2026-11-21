@@ -57,7 +57,7 @@ Chezmoi source repo for Baptiste's Arch machines. Hyprland + DankMaterialShell
   catppuccin cursor accent rotation. `config-sync`: non-interactive pull +
   apply + dms refresh (calls dms-bar-setup / dms-plugins-setup), the normal
   way to sync a machine.
-- DMS plugins in `home/dot_config/DankMaterialShell/plugins/`: netspeed is
+- DMS plugins in `home/dot_config/dms/plugins/`: netspeed is
   homegrown (fixed-width rates + vpn toggle popout); registry plugins are
   installed by dms-plugins-setup (list lives in that script). That script also
   sets the Calculator plugin's engine to qalc (libqalculate: unit/currency/hex
@@ -131,13 +131,14 @@ Chezmoi source repo for Baptiste's Arch machines. Hyprland + DankMaterialShell
   only workaround and is not a confirmed HDR fix. Revisit on a newer driver.
   For HDR video, tone-map instead (mpv --vo=gpu-next), never real HDR out.
 - DMS/Dux rebrand: DankMaterialShell -> Dux Labs at v2.0.0 (2026-10, still MIT, same
-  team). AUR renamed (replaces set, clean swap): greetd-dms-greeter-bin -> dux-greeter-bin,
-  dsearch-bin -> dux-search-bin, dms-shell -> dux-shell-git (no -bin yet; grodarch shell
-  held at 1.6.3). Binaries KEPT old names (/usr/bin/dms-greeter, /usr/bin/dsearch, `dms`)
-  so greetd config + scripts are untouched by the swap. A later v2 SHELL move flips app id
-  com.danklinux.dms -> dev.duxlabs.shell (recheck hypr window rules) + config
-  ~/.config/DankMaterialShell -> ~/.config/dms (`dms migrate dux`), which will need the
-  greeter symlinks redone (sync, below).
+  team). Packages: dux-shell (extra, pacman), dux-greeter-bin + dux-search-bin (AUR, replace
+  the old greetd-dms-greeter-bin/dsearch-bin). Binaries KEPT old names (/usr/bin/dms-greeter,
+  /usr/bin/dsearch, `dms`) so greetd config + scripts survived. v2 shell moved app id to
+  dev.duxlabs.shell and dirs ~/.config|.local/state|.cache/DankMaterialShell -> .../dms,
+  leaving compat symlinks at the old names. chezmoi sources MUST live under the new `dms`
+  paths: a source dir at an old name makes `chezmoi apply` (and config-sync) replace the
+  compat symlink with a real dir the shell never reads. yay installed dux-shell --asdeps
+  -> `yay -Yc` offers to remove it; fixed with `pacman -D --asexplicit dux-shell`.
 - Greeter: single /usr/bin/dms-greeter binary, embedded UI (/usr/share/quickshell/dms-greeter
   gone). `dms greeter <cmd>` is a deprecation shim -> `dms-greeter <cmd>`. NEVER `sudo
   dms-greeter sync`: under sudo it treats ROOT as the user and relinks /var/cache/dms-greeter/

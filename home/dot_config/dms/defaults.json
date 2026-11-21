@@ -6,7 +6,7 @@
   "batteryMonitorTimeout": 120,
   "batterySuspendTimeout": 900,
   "currentThemeName": "custom",
-  "customThemeFile": "~/.config/DankMaterialShell/themes/dracula.json",
+  "customThemeFile": "~/.config/dms/themes/dracula.json",
   "iconThemeDark": "Papirus-Dark",
   "updaterCheckOnStart": true
 }

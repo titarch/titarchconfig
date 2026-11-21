@@ -2,11 +2,11 @@
 # install and enable the standard plugin set, rerunnable, run from a session
 set -u
 command -v dms >/dev/null || { echo "dms not installed" >&2; exit 1; }
-pdir="$HOME/.config/DankMaterialShell/plugins"
+pdir="$HOME/.config/dms/plugins"
 
 have_docker() { command -v docker >/dev/null || command -v podman >/dev/null; }
 hass_configured() {
-    python3 -c "import json,os,sys; d=json.load(open(os.path.expanduser('~/.config/DankMaterialShell/plugin_settings.json'))); sys.exit(0 if d.get('homeAssistantMonitor',{}).get('hassUrl') else 1)" 2>/dev/null
+    python3 -c "import json,os,sys; d=json.load(open(os.path.expanduser('~/.config/dms/plugin_settings.json'))); sys.exit(0 if d.get('homeAssistantMonitor',{}).get('hassUrl') else 1)" 2>/dev/null
 }
 
 # registry install name -> installed directory name. hass installed everywhere
@@ -49,7 +49,7 @@ done
 if command -v qalc >/dev/null; then
     python3 - <<'PY'
 import json, os
-p = os.path.expanduser("~/.config/DankMaterialShell/plugin_settings.json")
+p = os.path.expanduser("~/.config/dms/plugin_settings.json")
 try: d = json.load(open(p))
 except Exception: d = {}
 c = d.setdefault("calculator", {})
