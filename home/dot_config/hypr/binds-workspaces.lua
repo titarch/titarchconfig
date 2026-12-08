@@ -1,9 +1,7 @@
--- workspace ids interleave so primed sorts next to its partner:
--- N -> id 2N-1 (name N), primed N -> id 2N (name N')
-for n = 1, 12 do
-  hl.workspace_rule({ workspace = tostring(2 * n - 1), default_name = tostring(n) })
-  hl.workspace_rule({ workspace = tostring(2 * n), default_name = tostring(n) .. "'" })
-end
+-- ids interleave so primed sorts next to its partner: N -> id 2N-1, N' -> id 2N.
+-- no default_name: 0.57 events carry ids, quickshell 0.3.2 matches them as names,
+-- so a name like "7" on id 13 lands on the wrong monitor in the bar. labels come
+-- from dms workspaceNameIcons (dms/defaults.json) instead.
 
 -- binds for 2-12 (the four N=1 examples live in hyprland.lua). Kept explicit,
 -- not a loop, so the DMS mod+F1 cheatsheet parses every one.
